@@ -134,7 +134,25 @@ button {
 }
 
 .hero-logo-wrap {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 22px;
+  padding: 7px 20px;
+  border: 1px solid #2a2a2a;
+  border-radius: 9999px;
+  background: var(--surface);
+  color: #d4d4d4;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 .hero-intro {
@@ -393,7 +411,14 @@ button {
   }
 
   .hero-logo-wrap {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+  }
+
+  .hero-pill {
+    margin-bottom: 18px;
+    padding: 7px 14px;
+    font-size: clamp(10px, 2.85vw, 12.5px);
+    letter-spacing: -0.015em;
   }
 
   .roadmap-section {
