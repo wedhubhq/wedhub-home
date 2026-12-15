@@ -3,20 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('wedhub_home_theme');
-        var theme = saved === 'dark' || saved === 'light'
-          ? saved
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.style.colorScheme = theme;
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    })();
-  </script>
   <title>WedHub — Practical tools for wedding filmmakers &amp; photographers</title>
   <meta name="description" content="Focused, practical tools for wedding filmmakers, editors, and photographers—starting with WedHub Music." />
   <link rel="canonical" href="https://wedhubhq.com/" />
@@ -50,35 +36,16 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body id="top">
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a href="#top" class="header-logo-link" aria-label="WedHub top">
-        <span class="brand-lockup">
-          <img src="/assets/logo-black-trimmed.png" alt="wedhub monogram" class="brand-mark-img brand-mark-img--nav" />
-          <span class="brand-wordmark brand-wordmark--nav">wedhub</span>
-        </span>
-      </a>
-
-      <div class="header-actions">
-        <a href="#contact" class="header-contact-link">Contact</a>
-        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
   <main class="page-main">
     <section class="hero-section">
-      <div class="hero-pill">helping wedding filmmakers &amp; photographers tell stories better</div>
+      <div class="hero-logo-wrap">
+        <span class="brand-lockup brand-lockup--hero">
+          <img src="/assets/logo-black-trimmed.png" alt="wedhub monogram" class="brand-mark-img brand-mark-img--hero" />
+          <span class="brand-wordmark brand-wordmark--hero">wedhub</span>
+        </span>
+      </div>
       <p class="hero-intro">
-        Post-production already takes enough out of you. We’re building focused, practical tools for wedding filmmakers, editors, and photographers—designed to cut out repetitive busywork and save hours on every project.
+        Post-production already takes enough out of you. We’re building focused, practical tools for wedding filmmakers, editors, and photographers that are designed to cut out repetitive tasks and save hours on every project.
       </p>
     </section>
 
@@ -107,9 +74,8 @@
                   <span class="brand-wordmark brand-wordmark--phase" aria-label="wedhub music">wedhub<span class="brand-sublabel" aria-hidden="true">music</span></span>
                 </span>
               </div>
-              <div class="phase-domain">music.wedhubhq.com</div>
               <p class="phase-desc">
-                A curated music library tagged by wedding events, moods, and vocals—so editors spend less time hunting for tracks and more time cutting.
+                Music library curated by wedding film editors. Build studio playlists, keep track of songs used for every client, and collaborate with couples through PIN-protected portals.
               </p>
               <a href="https://music.wedhubhq.com" class="btn-primary">
                 <span>Open WedHub Music</span>

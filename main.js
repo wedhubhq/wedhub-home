@@ -1,27 +1,4 @@
 (function () {
-  var THEME_KEY = 'wedhub_home_theme';
-
-  function getTheme() {
-    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  }
-
-  function applyTheme(next) {
-    var val = next === 'dark' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', val);
-    document.documentElement.style.colorScheme = val;
-    try {
-      localStorage.setItem(THEME_KEY, val);
-    } catch (e) {
-      // Ignore storage errors
-    }
-    var btn = document.getElementById('theme-toggle-btn');
-    if (btn) {
-      btn.setAttribute('aria-pressed', val === 'dark' ? 'true' : 'false');
-      btn.setAttribute('title', val === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-      btn.setAttribute('aria-label', val === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    }
-  }
-
   function drawRoadmapCurve() {
     var roadmap = document.getElementById('roadmap');
     var svg = document.getElementById('roadmap-svg');
@@ -99,15 +76,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    applyTheme(getTheme());
-
-    var toggleBtn = document.getElementById('theme-toggle-btn');
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', function () {
-        applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
-      });
-    }
-
     drawRoadmapCurve();
     requestAnimationFrame(drawRoadmapCurve);
 
