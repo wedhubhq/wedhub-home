@@ -419,7 +419,7 @@ button {
 
   .roadmap-grid {
     gap: 28px;
-    padding-left: 44px;
+    padding-left: 54px;
   }
 
   .phase-row {
@@ -430,13 +430,17 @@ button {
     padding: 20px;
   }
 
+  .phase-dot {
+    top: 21px;
+  }
+
   .phase-row--left .phase-dot {
-    left: -34px;
+    left: -47.5px;
     right: auto;
   }
 
   .phase-row--right .phase-dot {
-    left: -20px;
+    left: -27.5px;
     right: auto;
   }
 
