@@ -14,9 +14,9 @@
   --accent: #fac741;
   --dot-inactive-bg: #141414;
   --dot-inactive-border: #3a3a3a;
-  --dot-active: var(--accent);
-  --dot-glow: rgba(250, 199, 65, 0.28);
-  --dot-halo: rgba(250, 199, 65, 0.16);
+  --dot-active: var(--text-primary);
+  --dot-glow: rgba(237, 237, 237, 0.32);
+  --dot-halo: rgba(237, 237, 237, 0.16);
   --line-track: #2e2e2e;
 }
 
