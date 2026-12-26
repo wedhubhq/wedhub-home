@@ -7,11 +7,16 @@
   --surface-hover: #262626;
   --text-primary: #ededed;
   --text-body: #d4d4d4;
+  --text-card: #c4c4c4;
   --text-muted: #8a8a8a;
   --border: #2a2a2a;
   --border-strong: #3a3a3a;
   --accent: #fac741;
   --accent-on: #0a0805;
+  --dot-inactive-bg: #141414;
+  --dot-inactive-border: #3a3a3a;
+  --dot-active: #5a5a5a;
+  --line-track: #2e2e2e;
 }
 
 * {
@@ -120,7 +125,7 @@ button {
 /* Hero Intro */
 .hero-section {
   max-width: 760px;
-  margin: 0 auto 48px;
+  margin: 0 auto 64px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -151,47 +156,106 @@ button {
   text-wrap: pretty;
 }
 
-/* 2-Column Roadmap Grid */
+/* 4-Phase Winding Roadmap */
 .roadmap-section {
-  margin: 0 auto 48px;
+  margin: 0 auto 80px;
 }
 
 .roadmap {
+  position: relative;
   max-width: 920px;
   margin: 0 auto;
 }
 
+.roadmap-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.roadmap-path-base {
+  fill: none;
+  stroke: var(--line-track);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-dasharray: 4 6;
+}
+
+.roadmap-path-active {
+  fill: none;
+  stroke: url(#roadmap-active-grad);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
 .roadmap-grid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.phase-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+  align-items: start;
+}
+
+.phase-row--left .phase-card {
+  grid-column: 1;
+}
+
+.phase-row--right .phase-card {
+  grid-column: 3;
 }
 
 .phase-card {
-  display: flex;
-  flex-direction: column;
-  padding: 26px 28px;
-  border-radius: 12px;
+  position: relative;
+  padding: 24px 26px;
+  border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--surface);
 }
 
 .phase-card--active {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
-.phase-card--upcoming {
-  background: var(--surface);
-  border: 1px solid var(--border);
+.phase-dot {
+  position: absolute;
+  top: 28px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--dot-inactive-bg);
+  border: 2px solid var(--dot-inactive-border);
+  z-index: 3;
+}
+
+.phase-row--left .phase-dot {
+  right: -28px;
+}
+
+.phase-row--right .phase-dot {
+  left: -28px;
+}
+
+.phase-dot--active {
+  background: var(--dot-active);
+  border-color: var(--dot-active);
 }
 
 .phase-eyebrow {
-  margin: 0 0 12px;
-  font-size: 11px;
+  margin: 0 0 10px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   color: var(--text-muted);
 }
 
@@ -200,27 +264,11 @@ button {
   margin-bottom: 16px;
 }
 
-.phase-title {
-  margin: 0 0 14px;
-  padding-top: 2px;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  color: var(--text-body);
-}
-
 .phase-desc {
-  margin: 0 0 24px;
+  margin: 0 0 20px;
   font-size: 14.5px;
   line-height: 1.6;
-  color: var(--text-muted);
-}
-
-.phase-actions {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
+  color: var(--text-card);
 }
 
 .btn-primary {
@@ -247,13 +295,16 @@ button {
   outline-offset: 2px;
 }
 
-.phase-status {
-  display: inline-flex;
-  align-items: center;
-  font-size: 12.5px;
-  font-weight: 600;
+.phase-blurred-copy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
   color: var(--text-muted);
-  letter-spacing: 0.01em;
+  filter: blur(5px);
+  -webkit-filter: blur(5px);
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
 }
 
 /* Contact & Footer */
@@ -333,14 +384,14 @@ button {
   color: var(--text-muted);
 }
 
-/* Mobile (< 768px) */
+/* Mobile (< 768px): Gentle Vertical Wave */
 @media (max-width: 767px) {
   .page-main {
     padding: 44px 16px 28px;
   }
 
   .hero-section {
-    margin-bottom: 36px;
+    margin-bottom: 44px;
   }
 
   .hero-logo-wrap {
@@ -358,16 +409,34 @@ button {
   }
 
   .roadmap-section {
-    margin-bottom: 36px;
+    margin-bottom: 52px;
   }
 
   .roadmap-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 28px;
+    padding-left: 54px;
+  }
+
+  .phase-row {
+    display: block;
   }
 
   .phase-card {
-    padding: 22px 20px;
+    padding: 20px;
+  }
+
+  .phase-dot {
+    top: 21px;
+  }
+
+  .phase-row--left .phase-dot {
+    left: -47.5px;
+    right: auto;
+  }
+
+  .phase-row--right .phase-dot {
+    left: -27.5px;
+    right: auto;
   }
 
   .contact-card {
